@@ -77,7 +77,9 @@ function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="glass fixed inset-x-0 top-0 z-50">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 ${open ? "border-b border-border bg-background/95 backdrop-blur-lg" : "glass"}`}
+    >
       <nav
         aria-label="Main"
         className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8"
@@ -123,7 +125,7 @@ function Navbar() {
       {open ? (
         <ul
           id="mobile-menu"
-          className="mx-auto grid max-w-6xl gap-1 border-t border-border px-5 py-4 sm:px-8 lg:hidden"
+          className="mx-auto grid max-h-[calc(100dvh-4rem)] max-w-6xl gap-1 overflow-y-auto border-t border-border px-5 py-4 sm:px-8 lg:hidden"
         >
           {navLinks.map((link) => (
             <li key={link.href}>
@@ -158,8 +160,8 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-      <div className="reveal mb-12 max-w-2xl">
+    <section id={id} className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20 lg:py-24">
+      <div className="reveal mb-8 max-w-2xl sm:mb-12">
         <p className="font-mono text-xs tracking-widest text-primary uppercase">
           {index} <span className="text-muted-foreground">//</span> {label}
         </p>
@@ -173,7 +175,7 @@ function Section({
 
 function Tag({ children }: { children: ReactNode }) {
   return (
-    <span className="rounded-md border border-border bg-background/60 px-2.5 py-1 font-mono text-xs text-accent-soft">
+    <span className="inline-block max-w-full rounded-md border border-border bg-background/60 px-2.5 py-1 font-mono text-xs text-accent-soft">
       {children}
     </span>
   );
@@ -192,16 +194,18 @@ function Hero() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 sm:gap-14 sm:px-8 sm:py-20 lg:py-28 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         <div className="min-w-0">
           <p className="inline-flex max-w-full items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 font-mono text-xs text-primary">
             <span className="size-2 shrink-0 rounded-full bg-primary" aria-hidden="true" />
             {profile.badge}
           </p>
-          <h1 className="mt-6 text-5xl leading-[1.05] font-bold text-foreground sm:text-7xl">
+          <h1 className="mt-6 text-4xl leading-[1.05] font-bold text-foreground min-[375px]:text-5xl sm:text-7xl">
             Hi, I'm <span className="text-gradient">{profile.name}</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-muted-foreground">{profile.tagline}</p>
+          <p className="mt-6 max-w-xl text-base text-muted-foreground sm:text-lg">
+            {profile.tagline}
+          </p>
 
           <div className="mt-9 flex flex-wrap gap-4">
             <a href="#projects" className="btn-primary">
@@ -284,7 +288,7 @@ function About() {
 function Education() {
   return (
     <Section id="education" index="02" label="education" title="Education">
-      <div className="reveal relative pl-8 sm:pl-10">
+      <div className="reveal relative pl-7 sm:pl-10">
         <span
           className="absolute top-2 bottom-2 left-2.5 w-px bg-linear-to-b from-primary via-accent to-transparent sm:left-3.5"
           aria-hidden="true"
@@ -296,14 +300,16 @@ function Education() {
           <span className="size-2 rounded-full bg-primary" />
         </span>
 
-        <article className="card-glow p-6 sm:p-8">
+        <article className="card-glow p-5 sm:p-8">
           <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="flex min-w-0 items-start gap-4">
+            <div className="flex min-w-0 flex-col items-start gap-4 sm:flex-row">
               <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary">
                 <GraduationCap className="size-6" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <h3 className="text-xl font-semibold text-foreground">{education.degree}</h3>
+                <h3 className="text-lg font-semibold text-foreground sm:text-xl">
+                  {education.degree}
+                </h3>
                 <p className="mt-1 text-sm text-muted-foreground">{education.institution}</p>
               </div>
             </div>
@@ -350,7 +356,7 @@ function Skills() {
         {skillGroups.map((group) => {
           const Icon = skillIcons[group.icon];
           return (
-            <article key={group.title} className="reveal card-glow flex flex-col p-6">
+            <article key={group.title} className="reveal card-glow flex flex-col p-5 sm:p-6">
               <div className="flex items-center gap-3">
                 <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent/20 text-accent-soft">
                   <Icon className="size-5" aria-hidden="true" />
@@ -367,7 +373,7 @@ function Skills() {
                     className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border pb-3 last:border-0 last:pb-0"
                   >
                     <span className="min-w-0 text-sm text-foreground">{skill.name}</span>
-                    <span className="rounded-full border border-primary/35 bg-primary/10 px-2.5 py-0.5 font-mono text-[11px] text-primary">
+                    <span className="rounded-full border border-primary/35 bg-primary/10 px-2.5 py-0.5 font-mono text-xs text-primary">
                       {skill.stage}
                     </span>
                   </li>
@@ -398,11 +404,14 @@ function Projects() {
       title="Featured Projects"
       intro="Academic and cyber security projects from my first semester."
     >
-      <div className="grid auto-rows-fr gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((project) => {
           const Icon = projectIcons[project.icon];
           return (
-            <article key={project.title} className="reveal card-glow flex h-full flex-col p-6">
+            <article
+              key={project.title}
+              className="reveal card-glow flex h-full flex-col p-5 sm:p-6"
+            >
               <div className="flex items-center justify-between gap-3">
                 <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary">
                   <Icon className="size-5" aria-hidden="true" />
@@ -503,14 +512,14 @@ function Contact() {
       title="Let's Connect"
       intro="Instructors, classmates and internship reviewers — the best way to reach me is my university email."
     >
-      <div className="reveal card-glow p-6 sm:p-10">
+      <div className="reveal card-glow p-5 sm:p-10">
         <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
           University email
         </p>
         <div className="mt-3 grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
           <a
             href={`mailto:${profile.email}`}
-            className="min-w-0 font-mono text-lg break-all text-foreground transition-colors hover:text-primary sm:text-2xl"
+            className="min-w-0 font-mono text-sm break-all text-foreground transition-colors hover:text-primary min-[375px]:text-base sm:text-2xl"
           >
             {profile.email}
           </a>

@@ -5,7 +5,7 @@ export const profile = {
   name: "Munazza Ali",
   badge: "BS Cyber Security Undergraduate • Air University",
   tagline:
-    "Learning to build secure systems, solving CTF challenges, and crafting clean, modern web interfaces — one semester at a time.",
+    "Exploring cyber defense, digital forensics, Linux environments, and C++ problem solving — building a strong foundation in Cyber Security one semester at a time.",
   email: "2603555@students.au.edu.pk",
   linkedin: "https://www.linkedin.com/in/munazza-ali-84b194377",
   github: "https://github.com/2603555-web",
@@ -22,9 +22,9 @@ export const navLinks = [
 ] as const;
 
 export const aboutParagraphs = [
-  "I'm Munazza Ali, a first-semester BS Cyber Security student at the National Cyber Security Academy (NCSA), Air University, Islamabad. I'm at the very start of my journey, and I'm focused on building strong fundamentals before anything else.",
-  "Right now that means foundational programming in C++ — arrays, searching, sorting and string manipulation — alongside learning how the web is built with HTML, CSS and JavaScript.",
-  "What pulls me toward security is hands-on curiosity: how systems are defended, how networks are protected, how memory and files can be kept safe, and how Capture The Flag challenges turn those ideas into real problem solving.",
+  "I'm Munazza Ali, a first-semester BS Cyber Security student at the National Cyber Security Academy (NCSA), Air University, Islamabad. At the start of my academic journey, I am focused on mastering core computing and cyber security fundamentals through hands-on practice.",
+  "My coursework and lab training cover Introduction to Cyber Security, Programming Fundamentals in C++ (arrays, searching, sorting, and string manipulation), and Applications of ICT (HTML, CSS, JavaScript, and web deployment).",
+  "Alongside coding, I actively work with Linux environments, digital forensics tools like Autopsy, and Capture The Flag (CTF) challenges to understand how systems are analyzed, defended, and secured against real-world threats.",
 ] as const;
 
 export const interests = [
@@ -42,12 +42,16 @@ export const education = {
   detail: "First Semester | Section BSCYS-F-26-B",
   institution: "National Cyber Security Academy (NCSA), Air University, Islamabad",
   period: "2026 – Present",
-  courses: ["Programming Fundamentals", "Applications of ICT"],
+  courses: [
+    "Introduction to Cyber Security",
+    "Programming Fundamentals (C++)",
+    "Applications of Information & Communication Technologies (ICT)",
+  ],
 } as const;
 
 export type SkillGroup = {
   title: string;
-  icon: "code" | "globe" | "shield";
+  icon: "code" | "globe" | "shield" | "wrench";
   note: string;
   skills: { name: string; stage: string }[];
 };
@@ -77,11 +81,21 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: "Cyber Security & Tools",
+    title: "Cyber Security & Digital Forensics",
     icon: "shield",
-    note: "Workflow & practice",
+    note: "Security & forensics",
     skills: [
-      { name: "CTF Problem Solving", stage: "Practicing" },
+      { name: "Linux (Command Line & Environment Basics)", stage: "Practicing" },
+      { name: "Autopsy (Digital Forensics & Disk Analysis)", stage: "Learning" },
+      { name: "Cyber Security Fundamentals & Threat Analysis", stage: "Learning" },
+      { name: "Capture The Flag (CTF) Problem Solving", stage: "Practicing" },
+    ],
+  },
+  {
+    title: "Tools & Workflow",
+    icon: "wrench",
+    note: "Everyday tools",
+    skills: [
       { name: "VS Code", stage: "Using Daily" },
       { name: "Dev-C++", stage: "Using Daily" },
       { name: "Git", stage: "Learning" },

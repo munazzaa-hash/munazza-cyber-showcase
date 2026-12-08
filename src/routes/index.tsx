@@ -16,6 +16,7 @@ import {
   Menu,
   ShieldCheck,
   Terminal,
+  Wrench,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -333,6 +334,7 @@ const skillIcons: Record<SkillGroup["icon"], LucideIcon> = {
   code: Code2,
   globe: Globe,
   shield: ShieldCheck,
+  wrench: Wrench,
 };
 
 function Skills() {
@@ -344,7 +346,7 @@ function Skills() {
       title="Technical Skills"
       intro="What I'm currently learning — shown with honest learning stages, not made-up percentages."
     >
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2">
         {skillGroups.map((group) => {
           const Icon = skillIcons[group.icon];
           return (

@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All portfolio copy and links live in `src/components/portfolio/content.ts`; page files only lay it out. Why: one place to edit facts.
+- Single dark theme defined on `:root` in `src/styles.css` (no light mode, no `.dark` block); use its tokens and `@utility` helpers, never hard-coded colors. Why: consistent look.
+- The site is one page (`src/routes/index.tsx`) with in-page anchor sections. Why: the owner asked for smooth-scroll navigation.
